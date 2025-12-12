@@ -1,0 +1,99 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# PyCharm
+.idea/
+
+# VS Code
+.vscode/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Environment variables
+.env
+.env.local
+
+# Flask
+instance/
+.webassets-cache
+
+# Uploads and temporary files
+uploads/*
+!uploads/.gitkeep
+temp_kaggle/
+*.tmp
+
+# Dataset (large files)
+dataset/*.jpg
+dataset/*.jpeg
+dataset/*.png
+!dataset/.gitkeep
+
+# Model cache files
+models/*.pkl
+models/*.pth
+models/*.h5
+!models/.gitkeep
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+*.cover
+.hypothesis/
+
+# Documentation builds
+docs/_build/
+
+# Kaggle credentials
+kaggle.json
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Test output files
+test_*.jpg
+test_*.png
+synthetic_*.jpg
+api_test_*.jpg

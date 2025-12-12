@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediSearch - AI-Powered X-Ray Search Engine</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #f5f5f7;
+            color: #1d1d1f;
+            line-height: 1.47059;
+            font-weight: 400;
+            letter-spacing: -0.022em;
+        }
+        .nav {
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-size: 21px;
+            font-weight: 600;
+            color: #1d1d1f;
+            letter-spacing: -0.5px;
+        }
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(180deg, #f5f5f7 0%, #ffffff 100%);
+        }
+        .hero h1 {
+            font-size: 56px;
+            line-height: 1.07143;
+            font-weight: 600;
+            letter-spacing: -0.005em;
+            margin-bottom: 12px;
+            background: linear-gradient(90deg, #1d1d1f 0%, #86868b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 21px;
+            line-height: 1.381;
+            font-weight: 400;
+            color: #6e6e73;
+            margin-bottom: 30px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 22px;
+        }
+        .search-card {
+            background: white;
+            border-radius: 18px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+        .section-title {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1d1d1f;
+        }
+        .search-box {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 16px 20px;
+            border: 1px solid #d2d2d7;
+            border-radius: 12px;
+            font-size: 17px;
+            font-family: inherit;
+            transition: all 0.2s;
+            background: #fbfbfd;
+        }
+        select {
+            padding: 16px 20px;
+            border: 1px solid #d2d2d7;
+            border-radius: 12px;
+            font-size: 17px;
+            font-family: inherit;
+            transition: all 0.2s;
+            background: #fbfbfd;
+            cursor: pointer;
+            min-width: 180px;
+        }
+        select:focus {
+            outline: none;
+            border-color: #0071e3;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(0,113,227,0.1);
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #0071e3;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(0,113,227,0.1);
+        }
+        button {
+            padding: 16px 32px;
+            background: #0071e3;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 500;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+        button:hover {
+            background: #0077ed;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,113,227,0.3);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        .upload-section {
+            margin-top: 20px;
+            padding: 40px;
+            border: 2px dashed #d2d2d7;
+            border-radius: 18px;
+            text-align: center;
+            background: #fbfbfd;
+            transition: all 0.2s;
+        }
+        .upload-section:hover {
+            border-color: #0071e3;
+            background: white;
+        }
+        .upload-section h3 {
+            font-size: 21px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1d1d1f;
+        }
+        .upload-section p {
+            color: #6e6e73;
+            margin-bottom: 20px;
+            font-size: 17px;
+        }
+        input[type="file"] {
+            margin: 15px 0;
+            font-family: inherit;
+        }
+        .results-section {
+            margin-top: 50px;
+        }
+        .results-header {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #1d1d1f;
+        }
+        .results {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .result-item {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .result-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+        .result-item img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            background: #f5f5f7;
+        }
+        .result-info {
+            padding: 20px;
+        }
+        .category {
+            display: inline-block;
+            padding: 6px 12px;
+            background: #0071e3;
+            color: white;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .description {
+            font-size: 15px;
+            color: #1d1d1f;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .score {
+            color: #6e6e73;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .error {
+            color: #c41e3a;
+            padding: 16px 20px;
+            background: #fff0f3;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 4px solid #c41e3a;
+        }
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6e6e73;
+            font-size: 19px;
+        }
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #0071e3;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-content">
+            <div class="logo">X-Ray Search</div>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1>Medical Image Search</h1>
+        <p>Advanced X-ray image search powered by AI</p>
+    </div>
+
+    <div class="container">
+        <div class="search-card">
+            <h2 class="section-title">Text Search</h2>
+            <form id="textSearchForm">
+                <div class="search-box">
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="chest">Chest X-rays (663)</option>
+                        <option value="fracture">Fracture X-rays (100)</option>
+                    </select>
+                    <input type="text" id="textQuery" placeholder="Search for chest x-ray, pneumonia, tuberculosis, fracture..." required>
+                    <button type="submit">Search</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="search-card">
+            <div class="upload-section">
+                <h3>Image Search</h3>
+                <p>Upload an X-ray image to find similar images</p>
+                <form id="imageSearchForm">
+                    <input type="file" id="imageUpload" accept="image/*" required>
+                    <br>
+                    <button type="submit">Search by Image</button>
+                </form>
+            </div>
+        </div>
+        
+        <div id="results"></div>
+    </div>
+
+    <script>
+        document.getElementById('textSearchForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const query = document.getElementById('textQuery').value;
+            const category = document.getElementById('categoryFilter').value;
+            await performSearch('/api/search/text', { query, category });
+        });
+
+        document.getElementById('imageSearchForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fileInput = document.getElementById('imageUpload');
+            const formData = new FormData();
+            formData.append('image', fileInput.files[0]);
+            await performSearch('/api/search/image', formData, true);
+        });
+
+        async function performSearch(url, data, isFormData = false) {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '<div class="loading"><div class="spinner"></div>Searching...</div>';
+            
+            try {
+                const options = {
+                    method: 'POST',
+                    body: isFormData ? data : JSON.stringify(data)
+                };
+                
+                if (!isFormData) {
+                    options.headers = { 'Content-Type': 'application/json' };
+                }
+                
+                const response = await fetch(url, options);
+                const results = await response.json();
+                
+                if (results.error) {
+                    resultsDiv.innerHTML = `<div class="error">${results.error}</div>`;
+                    return;
+                }
+                
+                displayResults(results);
+            } catch (error) {
+                resultsDiv.innerHTML = `<div class="error">Error: ${error.message}</div>`;
+            }
+        }
+
+        function displayResults(results) {
+            const resultsDiv = document.getElementById('results');
+            
+            if (results.length === 0) {
+                resultsDiv.innerHTML = `
+                    <div class="results-section">
+                        <div class="error" style="text-align: center; padding: 40px;">
+                            <h3 style="margin-bottom: 12px;">❌ No Results Found</h3>
+                            <p style="margin-bottom: 20px;">Your search didn't match any images in our database.</p>
+                            <p style="color: #6e6e73; font-size: 15px;">
+                                <strong>Available categories:</strong><br>
+                                • Chest X-rays (pneumonia, tuberculosis, covid, lung)<br>
+                                • Fracture X-rays (bone fracture, broken bone, injury)
+                            </p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            resultsDiv.innerHTML = '<div class="results-section"><h2 class="results-header">Search Results</h2><div class="results">' + 
+                results.map(result => `
+                    <div class="result-item">
+                        <img src="/dataset/${result.image_name}" alt="${result.description || 'X-ray image'}">
+                        <div class="result-info">
+                            <span class="category">${result.category}</span>
+                            <p class="description">${result.description || 'No description available'}</p>
+                            <p class="score">Relevance: ${(result.score * 100).toFixed(1)}%</p>
+                        </div>
+                    </div>
+                `).join('') + '</div></div>';
+        }
+    </script>
+</body>
+</html>
